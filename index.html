@@ -83,6 +83,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:#24497a url
 h1,.sub{text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .bar button{background:rgba(13,30,56,.85)}
 .sheet{outline:4px solid rgba(13,30,56,.55)}
+.cell{touch-action:manipulation}
+.tip{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--gold);color:#3a2600;font-weight:800;padding:10px 16px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap;max-width:92vw}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -96,6 +98,7 @@ h1,.sub{text-shadow:0 2px 6px rgba(0,0,0,.6)}
   <p class="hint">Everyone gets a different card. Your marks stay saved on your phone or iPad if you close the page.</p>
  </section>
 
+ <div class="tip" id="tip" role="status" hidden></div>
  <section id="play" hidden>
   <div class="banner" id="banner">BINGO!<small>Yell it before Grandaddy notices</small></div>
   <div class="sheet">
@@ -147,7 +150,14 @@ function render(){
  if(w.length&&!hadBingo&&navigator.vibrate){try{navigator.vibrate([80,40,160])}catch(e){}}
  hadBingo=w.length>0;
 }
-function toggle(i){marks[i]=!marks[i];store.set('gb-'+key(cur),marks);render()}
+let last={i:-1,t:0},tipT;
+function toggle(i){
+ if(!marks[i]){marks[i]=true;last={i:-1,t:0};store.set('gb-'+key(cur),marks);render();return}
+ const now=Date.now();
+ if(last.i===i&&now-last.t<500){marks[i]=false;last={i:-1,t:0};store.set('gb-'+key(cur),marks);render();tip('')}
+ else{last={i,t:now};tip('Double-tap a marked square to remove it')}
+}
+function tip(m){const el=$('tip');el.textContent=m;el.hidden=!m;clearTimeout(tipT);if(m)tipT=setTimeout(()=>{el.hidden=true},2200)}
 $('grid').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)toggle(+c.dataset.i)});
 $('grid').addEventListener('keydown',e=>{const c=e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(+c.dataset.i);$('grid').querySelector(`[data-i="${c.dataset.i}"]`).focus()}});
 $('back').addEventListener('click',()=>{location.hash=''});
