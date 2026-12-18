@@ -88,6 +88,8 @@ h1{text-shadow:0 3px 0 #0b1a33}
 .tip{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--gold);color:#3a2600;font-weight:800;padding:10px 16px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap;max-width:92vw}
 body{isolation:isolate;background:transparent}
 html{background:#24497a}
+ul.hint{margin:14px 0 0;padding-inline-start:30px}
+ul.hint li+li{margin-top:4px}
 .nums button{color:var(--ink)!important}
 .bar button{color:var(--on)!important}
 [hidden]{display:none!important}
@@ -100,7 +102,7 @@ html{background:#24497a}
 
  <section id="picker" class="pick">
   <div class="nums" id="nums"></div>
-  <p class="hint">Everyone gets a different card. Your marks stay saved on your phone or iPad if you close the page.</p>
+  <ul class="hint"><li>Everyone gets a different card</li><li>Marks stay saved on your card, even if you close the page</li></ul>
  </section>
 
  <div class="tip" id="tip" role="status" hidden></div>
