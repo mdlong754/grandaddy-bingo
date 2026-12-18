@@ -93,10 +93,48 @@ ul.hint li+li{margin-top:4px}
 .pick ul.hint{padding:10px 14px 10px 34px}
 .nums button{color:var(--ink)!important}
 .bar button{color:var(--on)!important}
+.santa{position:fixed;left:0;top:calc(env(safe-area-inset-top,0px) + 2px);width:min(340px,78vw);z-index:5;filter:drop-shadow(0 0 10px rgba(255,236,170,.55));pointer-events:none;transform:translateX(-110%);animation:fly 22s linear 2s infinite}
+.santa svg{display:block;width:100%;height:auto;animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(-110%,40px)}55%{transform:translate(calc(100vw + 10%),-30px)}100%{transform:translate(calc(100vw + 10%),-30px)}}
+@keyframes bob{to{transform:translateY(-8px) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.santa{animation:none;transform:none;left:auto;right:4vw;width:180px}.santa svg{animation:none}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div class="santa" aria-hidden="true"><svg viewBox="0 0 380 110" xmlns="http://www.w3.org/2000/svg">
+ <g opacity=".85"><circle cx="18" cy="78" r="2" fill="#fff6c2"/><circle cx="34" cy="70" r="3" fill="#fff6c2"/><circle cx="8" cy="90" r="1.5" fill="#fff"/><circle cx="46" cy="84" r="2" fill="#fff"/><circle cx="28" cy="94" r="1.5" fill="#fff6c2"/></g>
+ <path d="M150 74 L190 58 M150 74 L250 52 M150 74 L310 46" stroke="#f6c445" stroke-width="1.6" fill="none"/>
+ <g transform="translate(300,40)">
+ <path d="M0 0 q14 -10 34 -4 q8 -10 14 -8 l2 6 q-6 4 -8 10 l-4 0 q-10 6 -26 4 l-4 14 h-4 l2 -14 q-6 2 -8 14 h-4 q0 -14 6 -22 z" fill="#7a4a2a"/>
+ <path d="M44 -10 l-4 -12 m4 12 l6 -12 m-8 2 l-6 -4 m10 0 l6 -4" stroke="#5b3a24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <circle cx="51" cy="-4" r="4.5" fill="#ff2b2b"/>
+ <path d="M4 2 l-4 14 h-4 m30 -10 l4 14 h4" stroke="#7a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g><g transform="translate(240,46)">
+ <path d="M0 0 q14 -10 34 -4 q8 -10 14 -8 l2 6 q-6 4 -8 10 l-4 0 q-10 6 -26 4 l-4 14 h-4 l2 -14 q-6 2 -8 14 h-4 q0 -14 6 -22 z" fill="#7a4a2a"/>
+ <path d="M44 -10 l-4 -12 m4 12 l6 -12 m-8 2 l-6 -4 m10 0 l6 -4" stroke="#5b3a24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <circle cx="51" cy="-4" r="2.5" fill="#3a2516"/>
+ <path d="M4 2 l-4 14 h-4 m30 -10 l4 14 h4" stroke="#7a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g><g transform="translate(180,52)">
+ <path d="M0 0 q14 -10 34 -4 q8 -10 14 -8 l2 6 q-6 4 -8 10 l-4 0 q-10 6 -26 4 l-4 14 h-4 l2 -14 q-6 2 -8 14 h-4 q0 -14 6 -22 z" fill="#7a4a2a"/>
+ <path d="M44 -10 l-4 -12 m4 12 l6 -12 m-8 2 l-6 -4 m10 0 l6 -4" stroke="#5b3a24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <circle cx="51" cy="-4" r="2.5" fill="#3a2516"/>
+ <path d="M4 2 l-4 14 h-4 m30 -10 l4 14 h4" stroke="#7a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+ <path d="M60 60 h80 q14 0 14 14 v10 q0 10 -12 10 h-78 q-10 0 -14 -14 z" fill="#c8102e"/>
+ <path d="M60 60 h80 q14 0 14 14 v4 h-96 z" fill="#e03447"/>
+ <path d="M50 100 h106 q12 0 14 -10" stroke="#f6c445" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M70 94 v6 M140 94 v6" stroke="#f6c445" stroke-width="3"/>
+ <path d="M64 62 q-6 -26 16 -30 q20 -2 22 14 l-4 16 z" fill="#5b3a24"/>
+ <rect x="70" y="30" width="10" height="10" fill="#2e7d4f" transform="rotate(-12 75 35)"/>
+ <rect x="84" y="28" width="9" height="9" fill="#f6c445"/>
+ <path d="M104 62 q-2 -22 14 -24 q16 0 16 24 z" fill="#c8102e"/>
+ <circle cx="120" cy="30" r="10" fill="#f3c9a6"/>
+ <path d="M110 32 q10 18 20 0 q-2 12 -10 14 q-8 -2 -10 -14z" fill="#fff"/>
+ <path d="M109 26 q10 -20 24 -2 z" fill="#c8102e"/><circle cx="108" cy="20" r="3.5" fill="#fff"/><rect x="108" y="24" width="26" height="4" rx="2" fill="#fff"/>
+ <path d="M130 48 l22 -2" stroke="#c8102e" stroke-width="6" stroke-linecap="round"/><circle cx="152" cy="46" r="3.5" fill="#1b1b1b"/>
+ <rect x="104" y="50" width="30" height="5" fill="#1b1b1b"/><rect x="116" y="49" width="6" height="7" fill="#f6c445"/>
+</svg></div>
 <div class="wrap">
  <h1>Grandaddy Bingo</h1>
  <p class="sub" id="sub">Tap your name to get your card</p>
