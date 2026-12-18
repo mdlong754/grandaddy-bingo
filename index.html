@@ -30,7 +30,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;background:#24497a;color:var(--on);
  font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;
  padding:calc(env(safe-area-inset-top,0px) + 44px) max(12px,env(safe-area-inset-right)) 28px max(12px,env(safe-area-inset-left))}
-.wrap{max-width:680px;margin:0 auto}
+.wrap{max-width:680px;margin:0 auto;position:relative;z-index:1}
 h1{font:400 clamp(34px,9vw,52px)/1.05 "Lilita One",Nunito,sans-serif;margin:4px 0 2px;text-align:center;letter-spacing:.5px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
 .sub{text-align:center;margin:0 0 16px;opacity:.9}
 .sub b{color:var(--gold)}
@@ -93,7 +93,7 @@ ul.hint li+li{margin-top:4px}
 .pick ul.hint{padding:10px 14px 10px 34px}
 .nums button{color:var(--ink)!important}
 .bar button{color:var(--on)!important}
-.santa{position:fixed;left:0;top:calc(env(safe-area-inset-top,0px) + 2px);width:min(340px,78vw);z-index:5;filter:drop-shadow(0 0 10px rgba(255,236,170,.55));pointer-events:none;transform:translateX(-110%);animation:fly 22s linear 2s infinite}
+.santa{position:fixed;left:0;top:calc(env(safe-area-inset-top,0px) + 2px);width:min(340px,78vw);z-index:0;filter:drop-shadow(0 0 10px rgba(255,236,170,.55));pointer-events:none;transform:translateX(-110%);animation:fly 22s linear 2s infinite}
 .santa svg{display:block;width:100%;height:auto;animation:bob 1.6s ease-in-out infinite alternate}
 @keyframes fly{0%{transform:translate(-110%,40px)}55%{transform:translate(calc(100vw + 10%),-30px)}100%{transform:translate(calc(100vw + 10%),-30px)}}
 @keyframes bob{to{transform:translateY(-8px) rotate(-2deg)}}
