@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .foot{margin:28px auto 0;text-align:center;font-size:15px;opacity:.95}
 .foot a{color:var(--gold);overflow-wrap:anywhere;font-weight:800}
 .foot button{margin-top:10px;background:rgba(255,255,255,.14);color:var(--on);padding:0 18px}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:#24497a url(bg.svg) center top/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#24497a url(bg.jpg?v=2) center top/cover no-repeat}
 .pick,.count,.foot{background:rgba(13,30,56,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:16px}
 .count{display:table;margin:14px auto 0;padding:8px 16px;opacity:1}
 .foot{padding:14px 16px 16px}
@@ -86,6 +86,10 @@ h1{text-shadow:0 3px 0 #0b1a33}
 .sheet{outline:4px solid rgba(13,30,56,.55)}
 .cell{touch-action:manipulation}
 .tip{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--gold);color:#3a2600;font-weight:800;padding:10px 16px;border-radius:12px;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap;max-width:92vw}
+body{isolation:isolate;background:transparent}
+html{background:#24497a}
+.nums button{color:var(--ink)!important}
+.bar button{color:var(--on)!important}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -113,10 +117,6 @@ h1{text-shadow:0 3px 0 #0b1a33}
    <button id="yes" type="button" class="warn" hidden>Yes, clear them</button>
   </div>
  </section>
- <footer class="foot">
-  <div>Share the game: <a id="lnk" href="./"></a></div>
-  <button id="copy" type="button">Copy link</button>
- </footer>
 </div>
 <script>
 {
@@ -178,8 +178,6 @@ function route(){
  }
 }
 addEventListener('hashchange',route);route();
-$('lnk').textContent=$('lnk').href=location.origin+location.pathname;
-$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText(location.origin+location.pathname);b.textContent='Copied!'}catch(e){b.textContent='Press and hold the link to copy'}setTimeout(()=>b.textContent='Copy link',2500)});
 }
 </script>
 </body>
