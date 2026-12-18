@@ -141,7 +141,7 @@ ul.hint li+li{margin-top:4px}
 
  <section id="picker" class="pick">
   <div class="nums" id="nums"></div>
-  <ul class="hint"><li>Everyone gets a different card</li><li>Marks stay saved on your card, even if you close the page</li><li>Double tap a space to remove a mark</li><li>Game doesn't start until everyone is here</li><li>No prompting Grandaddy to say things, has to be natural</li><li>Only one winner</li></ul>
+  <ul class="hint"><li>Everyone gets a different card</li><li>Marks are saved online, so anyone can mark your card for you</li><li>Double tap a space to remove a mark</li><li>Game doesn't start until everyone is here</li><li>No prompting Grandaddy to say things, has to be natural</li><li>Only one winner</li></ul>
  </section>
 
  <div class="tip" id="tip" role="status" hidden></div>
@@ -171,10 +171,26 @@ const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cur=null,marks=[],hadBingo=false;
+const DB='https://grandaddy-bingo-default-rtdb.firebaseio.com/cards';
+let es=null,all=null;
+const norm=d=>Array.from({length:25},(_,i)=>i===12||!!(d&&d[i]));
+function send(url,v){return fetch(DB+url+'.json',v?{method:'PUT',body:'true'}:{method:'DELETE'}).then(r=>{if(!r.ok)throw 0}).catch(()=>tip('Not saved online. Check your internet.'))}
+function listen(n){
+ if(es){es.close();es=null}
+ if(!n||!window.EventSource)return;
+ es=new EventSource(DB+'/'+key(n)+'.json');
+ const apply=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
+  if(!m||cur!==n)return;
+  if(m.path==='/'){if(e.type==='put')marks=norm(m.data);else for(const k in m.data||{})if(+k!==12)marks[+k]=!!m.data[k]}
+  else{const i=+m.path.split('/')[1];if(i>=0&&i<25&&i!==12)marks[i]=!!m.data}
+  store.set('gb-'+key(n),marks);render()};
+ es.addEventListener('put',apply);es.addEventListener('patch',apply);
+}
+function loadAll(){fetch(DB+'.json').then(r=>r.ok?r.json():null).then(d=>{all=d||{};if(!cur)drawPicker()}).catch(()=>{})}
 
 const key=n=>N[n-1].toLowerCase();
 function drawPicker(){
- $('nums').innerHTML=C.map((_,i)=>{const m=store.get('gb-'+key(i+1));const has=m&&m.some((v,k)=>v&&k!==12);
+ $('nums').innerHTML=C.map((_,i)=>{const m=all?norm(all[key(i+1)]):store.get('gb-'+key(i+1));const has=m&&m.some((v,k)=>v&&k!==12);
   return `<button type="button" data-n="${i+1}" class="${has?'has':''}" aria-label="${N[i]}${has?', in progress':''}">${N[i]}</button>`}).join('');
 }
 $('nums').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=key(+b.dataset.n)});
@@ -194,9 +210,9 @@ function render(){
 }
 let last={i:-1,t:0},tipT;
 function toggle(i){
- if(!marks[i]){marks[i]=true;last={i:-1,t:0};store.set('gb-'+key(cur),marks);render();return}
+ if(!marks[i]){marks[i]=true;last={i:-1,t:0};store.set('gb-'+key(cur),marks);render();send('/'+key(cur)+'/'+i,true);return}
  const now=Date.now();
- if(last.i===i&&now-last.t<500){marks[i]=false;last={i:-1,t:0};store.set('gb-'+key(cur),marks);render();tip('')}
+ if(last.i===i&&now-last.t<500){marks[i]=false;last={i:-1,t:0};store.set('gb-'+key(cur),marks);render();tip('');send('/'+key(cur)+'/'+i,false)}
  else{last={i,t:now};tip('Double-tap a marked square to remove it')}
 }
 function tip(m){const el=$('tip');el.textContent=m;el.hidden=!m;clearTimeout(tipT);if(m)tipT=setTimeout(()=>{el.hidden=true},2200)}
@@ -204,7 +220,7 @@ $('grid').addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c
 $('grid').addEventListener('keydown',e=>{const c=e.target.closest('[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(+c.dataset.i);$('grid').querySelector(`[data-i="${c.dataset.i}"]`).focus()}});
 $('back').addEventListener('click',()=>{location.hash=''});
 $('clear').addEventListener('click',()=>{const y=$('yes');y.hidden=!y.hidden});
-$('yes').addEventListener('click',()=>{marks=Array(25).fill(false);marks[12]=true;store.set('gb-'+key(cur),marks);$('yes').hidden=true;hadBingo=false;render()});
+$('yes').addEventListener('click',()=>{marks=Array(25).fill(false);marks[12]=true;store.set('gb-'+key(cur),marks);$('yes').hidden=true;hadBingo=false;render();send('/'+key(cur),false)});
 
 function route(){
  const h=location.hash.slice(1).toLowerCase();const n=N.findIndex(x=>x.toLowerCase()===h)+1;
@@ -212,10 +228,10 @@ function route(){
   cur=n;marks=store.get('gb-'+key(n))||[];marks=Array.from({length:25},(_,i)=>i===12||!!marks[i]);
   hadBingo=wins().length>0;
   $('sub').innerHTML=`<b>${esc(N[n-1])}</b>'s card · tap a square when he does it`;
-  $('picker').hidden=true;$('play').hidden=false;$('yes').hidden=true;render();window.scrollTo(0,0);
+  $('picker').hidden=true;$('play').hidden=false;$('yes').hidden=true;render();window.scrollTo(0,0);listen(n);
  }else{
   cur=null;$('sub').textContent='Tap your name to get your card';
-  $('play').hidden=true;$('picker').hidden=false;drawPicker();
+  $('play').hidden=true;$('picker').hidden=false;listen(0);drawPicker();loadAll();
  }
 }
 addEventListener('hashchange',route);route();
