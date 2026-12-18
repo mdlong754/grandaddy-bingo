@@ -98,6 +98,7 @@ ul.hint li+li{margin-top:4px}
 @keyframes fly{0%{transform:translate(-110%,40px)}55%{transform:translate(calc(100vw + 10%),-30px)}100%{transform:translate(calc(100vw + 10%),-30px)}}
 @keyframes bob{to{transform:translateY(-8px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.santa{animation:none;transform:none;left:auto;right:4vw;width:180px}.santa svg{animation:none}}
+@media(hover:none) and (pointer:coarse){body{padding-top:calc(env(safe-area-inset-top,0px) + 96px)}}
 [hidden]{display:none!important}
 </style>
 </head>
