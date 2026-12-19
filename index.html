@@ -99,6 +99,17 @@ ul.hint li+li{margin-top:4px}
 @keyframes bob{to{transform:translateY(-8px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.santa{animation:none;transform:none;left:auto;right:4vw;width:180px}.santa svg{animation:none}}
 @media(hover:none) and (pointer:coarse){body{padding-top:calc(env(safe-area-inset-top,0px) + 96px)}}
+.a2hs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:30;width:min(440px,calc(100vw - 20px));background:#fff;color:#14261c;border-radius:16px;padding:14px 44px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;gap:12px;align-items:center;font:600 15px/1.35 Nunito,system-ui,sans-serif}
+.a2hs img{width:46px;height:46px;border-radius:11px;flex:none}
+.a2hs b{display:block;font:400 18px/1.2 "Lilita One",sans-serif;color:#c8102e;margin-bottom:2px}
+.a2hs .sh{display:inline-block;width:18px;height:18px;vertical-align:-3px;color:#0a7aff}
+.a2hs .x{position:absolute;top:6px;right:6px;width:34px;height:34px;min-height:34px;border-radius:50%;background:#eef1ee;color:#14261c;font:700 18px/1 sans-serif;padding:0}
+.a2hs .go{margin-top:8px;background:#c8102e;color:#fff;padding:0 16px;font:800 15px Nunito,sans-serif}
+.a2hs::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
+.a2hs.top{bottom:auto;top:max(12px,env(safe-area-inset-top));left:auto;right:10px;transform:none}
+.a2hs.top::after{bottom:auto;top:-9px;left:auto;right:28px;border:9px solid transparent;border-top:0;border-bottom-color:#fff}
+.a2hs.noarrow::after{display:none}
+body.has-a2hs{padding-bottom:150px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -159,6 +170,11 @@ ul.hint li+li{margin-top:4px}
    <button id="yes" type="button" class="warn" hidden>Yes, clear them</button>
   </div>
  </section>
+</div>
+<div class="a2hs" id="a2hs" role="dialog" aria-label="Add to Home Screen" hidden>
+ <img src="apple-touch-icon.png" alt="">
+ <div id="a2hsText"></div>
+ <button type="button" class="x" id="a2hsX" aria-label="Close">&times;</button>
 </div>
 <script>
 {
@@ -236,6 +252,33 @@ function route(){
  }
 }
 addEventListener('hashchange',route);route();
+}
+</script>
+<script>
+{
+const box=document.getElementById('a2hs'),txt=document.getElementById('a2hsText');
+const ua=navigator.userAgent;
+const ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ipad=/iPad/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const installed=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let seen=false;try{seen=localStorage.getItem('gb-a2hs')==='done'}catch(e){}
+const share='<svg class="sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+function show(html,top,arrow){txt.innerHTML=html;box.classList.toggle('top',!!top);box.classList.toggle('noarrow',!arrow);box.hidden=false;if(!top)document.body.classList.add('has-a2hs')}
+function hide(){box.hidden=true;document.body.classList.remove('has-a2hs');try{localStorage.setItem('gb-a2hs','done')}catch(e){}}
+document.getElementById('a2hsX').addEventListener('click',hide);
+if(!installed&&!seen){
+ if(ios){
+  const safari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);
+  const steps=ipad?`Tap ${share} at the top, then <b style="display:inline;font:inherit;color:inherit">Add to Home Screen</b>.`
+   :`Tap ${share} below (or <b style="display:inline;font:inherit;color:inherit">···</b> then ${share}), scroll down, then tap <b style="display:inline;font:inherit;color:inherit">Add to Home Screen</b>.`;
+  setTimeout(()=>show(`<b>Put Bingo on your Home Screen</b>${steps}`,ipad,safari),1200);
+ }else{
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();const ev=e;
+   show('<b>Put Bingo on your Home Screen</b>One tap and it opens like an app.<br><button type="button" class="go" id="a2hsGo">Install</button>',false,false);
+   document.getElementById('a2hsGo').addEventListener('click',async()=>{try{ev.prompt();await ev.userChoice}catch(x){}hide()})});
+ }
+}
+addEventListener('appinstalled',hide);
 }
 </script>
 </body>
